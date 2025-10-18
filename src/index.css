@@ -1,68 +1,87 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+@layer base {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    --background: 162 27% 92%;
+    --foreground: 180 5% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 180 5% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 180 5% 20%;
+
+    --primary: 150 34% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 162 27% 92%;
+    --secondary-foreground: 180 5% 20%;
+
+    --muted: 162 18% 85%;
+    --muted-foreground: 180 4% 40%;
+
+    --accent: 150 34% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 162 18% 85%;
+    --input: 162 18% 85%;
+    --ring: 150 34% 42%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 150 34% 42%;
+    --chart-2: 180 5% 20%;
+    --chart-3: 162 27% 92%;
+    --chart-4: 180 4% 32%;
+    --chart-5: 162 18% 85%;
   }
-  a:hover {
-    color: #747bff;
+
+  .dark {
+    --background: 180 5% 12%;
+    --foreground: 162 27% 92%;
+
+    --card: 180 4% 20%;
+    --card-foreground: 162 27% 92%;
+
+    --popover: 180 4% 20%;
+    --popover-foreground: 162 27% 92%;
+
+    --primary: 150 34% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 4% 20%;
+    --secondary-foreground: 162 27% 92%;
+
+    --muted: 180 4% 20%;
+    --muted-foreground: 162 18% 70%;
+
+    --accent: 150 34% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 4% 20%;
+    --input: 180 4% 20%;
+    --ring: 150 34% 42%;
   }
-  button {
-    background-color: #f9f9f9;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
   }
 }
