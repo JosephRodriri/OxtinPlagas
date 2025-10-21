@@ -24,6 +24,12 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const buildWhatsAppUrl = (phone: string, text: string) => {
+  // phone = "573212735206"
+  const base = `https://wa.me/${phone}`;
+  return `${base}?text=${encodeURIComponent(text)}`;
+};
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -31,27 +37,40 @@ const Contact = () => {
     try {
       const validated = contactSchema.parse(formData);
       
-      // Simulación de envío (aquí se integraría con un backend)
+     // Construir el texto para WhatsApp
+      const text = `Hola, mi nombre es ${validated.name}. Estoy interesado en sus servicios. Mi correo es ${validated.email} y mi teléfono es ${validated.phone}. Mensaje: ${validated.message}`;
+
+      const waUrl = buildWhatsAppUrl("573156605053", text);
+
       await new Promise(resolve => setTimeout(resolve, 1000));
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+
       
       toast({
-        title: "¡Mensaje enviado!",
-        description: "Nos pondremos en contacto contigo pronto.",
+      title: "¡Mensaje enviado!",
+      description: "Se abrió WhatsApp con tu mensaje. Nos pondremos en contacto.",
+    });
+
+    setFormData({ name: "", email: "", phone: "", message: "" });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      toast({
+        title: "Error en el formulario",
+        description: error.errors[0].message,
+        variant: "destructive",
       });
-      
-      setFormData({ name: "", email: "", phone: "", message: "" });
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        toast({
-          title: "Error en el formulario",
-          description: error.errors[0].message,
-          variant: "destructive",
-        });
-      }
-    } finally {
-      setIsSubmitting(false);
+    } else {
+      toast({
+        title: "Error",
+        description: "Ocurrió un error inesperado.",
+        variant: "destructive",
+      });
     }
-  };
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -126,10 +145,12 @@ const Contact = () => {
                       rows={5}
                     />
                   </div>
+                   <a href="https://wa.me/573212735206?text=Hola,%20mi%20nombre%20es%20${encodeURIComponent(validated.name)}.%20Estoy%20interesado%20en%20sus%20servicios.%20Mi%20correo%20es%20${encodeURIComponent(validated.email)}%20y%20mi%20teléfono%20es%20${encodeURIComponent(validated.phone)}.%20Mensaje:%20${encodeURIComponent(validated.message)}" target="_blank" rel="noopener noreferrer">
                   <Button type="submit" className="w-full text-lg font-semibold" disabled={isSubmitting}>
                     <Send className="mr-2 h-5 w-5" />
                     {isSubmitting ? "Enviando..." : "Enviar Mensaje"}
                   </Button>
+                  </a>
                 </form>
               </CardContent>
             </Card>
@@ -144,8 +165,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg mb-2">Teléfono</h3>
-                    <p className="text-muted-foreground">+57 300 123 4567</p>
-                    <p className="text-muted-foreground">+57 (1) 234 5678</p>
+                    <p className="text-muted-foreground">+57 324 5692506</p>
+                    <p className="text-muted-foreground">+57 311 7572104</p>
                   </div>
                 </div>
               </CardContent>
@@ -160,7 +181,7 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold text-lg mb-2">Email</h3>
                     <p className="text-muted-foreground">info@oxtinplagas.com</p>
-                    <p className="text-muted-foreground">servicios@oxtinplagas.com</p>
+                    <p className="text-muted-foreground">extin.plagas.sas@gmail.com</p>
                   </div>
                 </div>
               </CardContent>
@@ -175,7 +196,7 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold text-lg mb-2">Ubicación</h3>
                     <p className="text-muted-foreground">
-                      Bogotá D.C., Colombia<br />
+                      Cali, Valle del Cauca, Colombia<br />
                       Cobertura en toda la ciudad
                     </p>
                   </div>

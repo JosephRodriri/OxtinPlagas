@@ -81,7 +81,7 @@ const Guarantees = () => {
             <div className="inline-flex items-center space-x-2 bg-primary/10 px-6 py-3 rounded-full">
               <BadgeCheck className="h-6 w-6 text-primary" />
               <span className="font-semibold text-primary">
-                Respaldados por más de 10 años de experiencia
+                Respaldados por más de 10 clientes satisfechos
               </span>
             </div>
           </div>

@@ -63,15 +63,17 @@ const Footer = () => {
             <ul className="space-y-3 text-sm">
               <li className="flex items-center space-x-2 opacity-80">
                 <Phone className="h-4 w-4" />
-                <span>+57 300 123 4567</span>
+                <span>+57 311 7572104</span>
               </li>
               <li className="flex items-center space-x-2 opacity-80">
                 <Mail className="h-4 w-4" />
-                <span>info@oxtinplagas.com</span>
+                <span>extin.plagas.sas@gmail.com
+
+</span>
               </li>
               <li className="flex items-center space-x-2 opacity-80">
                 <MapPin className="h-4 w-4" />
-                <span>Bogotá D.C., Colombia</span>
+                <span>Cali, Valle del Cauca, Colombia</span>
               </li>
             </ul>
           </div>
