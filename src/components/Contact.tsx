@@ -40,7 +40,7 @@ const Contact = () => {
      // Construir el texto para WhatsApp
       const text = `Hola, mi nombre es ${validated.name}. Estoy interesado en sus servicios. Mi correo es ${validated.email} y mi teléfono es ${validated.phone}. Mensaje: ${validated.message}`;
 
-      const waUrl = buildWhatsAppUrl("573156605053", text);
+      const waUrl = buildWhatsAppUrl("573245692506", text);
 
       await new Promise(resolve => setTimeout(resolve, 1000));
 
